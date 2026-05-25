@@ -21,7 +21,10 @@ io.on("connection", (socket) => {
       socket.emit("usernameSet", username);
       socket.emit("verifyUser", true);
       socket.emit("message", `Welcome ${username}!`);
-      socket.broadcast.emit("message", `${username} has joined the chat.`);
+      socket.broadcast.emit(
+        "message",
+        `${username} has joined the chat. everybody welcome them!`,
+      );
     }
   });
 
